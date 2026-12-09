@@ -4,6 +4,7 @@
      largeur, sans padding). Inclut le style, le contenu et le
      script form_embed.js du formulaire GHL FORM OPTIN SWITCH.
      ============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *{ margin:0; padding:0; box-sizing:border-box; }
   :root{
@@ -195,6 +196,56 @@
   /* Transitions douces autour des bandes d'image (2026-12-08) */
   .hero{ border-bottom:none; }
   section:has(+ .finalcta){ border-bottom:none; }
+
+  /* ---- V3 inspirée de danmartell.com (2026-12-08) ---- */
+  .statrow{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin-top:52px; padding-top:28px; border-top:1px solid var(--line); max-width:880px; }
+  .stat b{ display:block; font-weight:800; font-size:clamp(28px,3.4vw,40px); letter-spacing:-1px; color:#fff; line-height:1; }
+  .stat span{ display:block; margin-top:10px; font-family:"Menlo","SF Mono",ui-monospace,monospace; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--grey); }
+  .stat b em{ font-style:normal; color:var(--blue); }
+  .ident{ text-align:center; padding:76px 7vw 10px; }
+  .ident .eyebrow{ text-align:center; }
+  .ident h2{ font-weight:800; font-size:clamp(30px,4.6vw,50px); letter-spacing:-1.4px; line-height:1.08; margin-top:14px; }
+  .ident p{ font-size:19px; line-height:1.6; color:var(--txt); max-width:640px; margin:20px auto 0; }
+  .midcta{ margin-top:40px; display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+  .midcta .note{ font-size:14px; color:var(--grey); font-style:italic; }
+  .steps3{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:38px 0 34px; }
+  .st3{ background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:24px 22px; }
+  .st3 .n{ font-family:"Menlo","SF Mono",ui-monospace,monospace; font-size:13px; letter-spacing:2px; color:var(--blue); }
+  .st3 h3{ font-size:18px; font-weight:700; color:#fff; margin-top:10px; line-height:1.25; }
+  .st3 p{ font-size:15px; line-height:1.5; margin-top:8px; }
+  .diag{ font-weight:800; font-size:clamp(22px,3vw,30px); line-height:1.25; letter-spacing:-0.6px; color:#fff; max-width:760px; margin:26px auto 0; }
+  .diag .blue{ color:var(--blue); }
+  @media(max-width:680px){ .statrow{ grid-template-columns:repeat(2,minmax(0,1fr)); } .steps3{ grid-template-columns:1fr; } }
+
+
+  /* ---- Typo et contraste inspirés de danmartell.com (2026-12-08) ---- */
+  #sw-page, #sw-page p, #sw-page li, #sw-page td, #sw-page .btn, #sw-page .sintro{ font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif; }
+  #sw-page{ --txt:#e2e8ed; --grey:#9aa6b2; }
+  p{ font-size:18px; line-height:1.65; }
+  .hero h1, .sechead, .ident h2, .finalcta h2, #sw-page .souche p, .bigquote, #sw-page .diag{
+    font-family:"Anton", Impact, "Helvetica Neue", sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:-0.02em; }
+  .hero h1{ font-size:clamp(52px,8.4vw,96px); line-height:1.0; }
+  .sechead, .ident h2{ font-size:clamp(40px,6.4vw,78px); line-height:1.04; }
+  .finalcta h2{ font-size:clamp(42px,6.4vw,78px); line-height:1.04; }
+  .souche p{ font-size:clamp(34px,5vw,60px); line-height:1.08; }
+  .bigquote{ font-size:clamp(30px,4.2vw,48px); line-height:1.08; }
+  .diag{ font-size:clamp(26px,3.6vw,40px); line-height:1.1; }
+  .eyebrow{ font-family:"Roboto",sans-serif; font-weight:600; font-size:12px; letter-spacing:2.2px; }
+  .btn{ border-radius:999px; font-family:"Roboto",sans-serif; font-weight:600; letter-spacing:0.2px; }
+  .light{ --txt:#56636d; --grey:#56636d; background:#ffffff; }
+  .light + .light, section.light:nth-of-type(even){ background:#f4f7f8; }
+  .light h2, .light .sechead{ color:#0c171f; }
+
+  /* ---- Sections claires en alternance, comme danmartell.com (2026-12-08) ---- */
+  .light{ --white:#080b11; --txt:#3b4656; --grey:#5d6877; --blue-soft:#1a6ea0;
+    --line:rgba(8,11,17,0.12); --box:#ffffff;
+    background:#f4f7fa; color:var(--white); border-bottom:none; }
+  .light h2, .light h3, .light summary, .light .bigquote, .light td b, .light .scard h3, .light .layer .lc h3, .light .step h3{ color:#080b11; }
+  .light .blue, .light .accent, .light .eyebrow{ color:#1a7fc0; }
+  .light .scard{ box-shadow:0 1px 2px rgba(8,11,17,0.06), 0 8px 24px rgba(8,11,17,0.05); }
+  .light .qcol.yes{ background:rgba(46,159,224,0.08); }
+  .light .qcol.no{ background:rgba(216,83,62,0.06); }
+  .light .conseq div{ box-shadow:0 1px 2px rgba(8,11,17,0.06); }
   .souche p{ font-weight:700; font-size:clamp(26px,4vw,44px); line-height:1.22; letter-spacing:-1px; color:#fff; max-width:920px; margin:0 auto; }
   .souche .accent{ color:var(--blue); }
 
@@ -341,6 +392,12 @@
       <a class="btn primary" href="#form">Réserver mon Audit d'Architecture →</a>
     </div>
     <p class="micro">60 minutes. Gratuit. On nomme le réflexe exact qui limite ton prix, tes décisions ou ton standard tenu. Tu repars avec un diagnostic. Avec ou sans SWITCH derrière.</p>
+    <div class="statrow">
+      <div class="stat"><b>90 <em>jours</em></b><span>Un protocole fermé</span></div>
+      <div class="stat"><b>5</b><span>Audits 1:1 datés</span></div>
+      <div class="stat"><b>12 <em>min</em></b><span>Par matin</span></div>
+      <div class="stat"><b>12</b><span>Participants maximum</span></div>
+    </div>
   </div>
 </header>
 
@@ -349,8 +406,15 @@
   <p>Tu plafonnes pas à cause de tes efforts.<br><span class="accent">Tu plafonnes à cause de l'identité que tu refuses de dépasser.</span></p>
 </div>
 
+<!-- ===== POUR LES HOMMES QUI PLAFONNENT (V3) ===== -->
+<div class="light ident">
+  <div class="eyebrow">Pour les hommes performants qui plafonnent</div>
+  <h2>Tu sais que t'es fait<br><span class="blue">pour plus que ça.</span></h2>
+  <p>T'as bâti des résultats. T'as fait le tour des solutions de surface. Pis tu reviens toujours au même palier. Ce que tu vis a un nom. Il se diagnostique en 60 minutes.</p>
+</div>
+
 <!-- ===== SYMPTÔMES ===== -->
-<section id="symptomes">
+<section id="symptomes" class="light">
   <div class="wrap">
     <div class="eyebrow">Les symptômes</div>
     <h2 class="sechead">Reconnais-tu un de ces<br><span class="blue">patterns ?</span></h2>
@@ -392,11 +456,12 @@
       <h3>Le mécanisme · pour ceux qui veulent comprendre</h3>
       <p>Tu peux pas motiver un réflexe. Tu peux pas le discipliner. La discipline travaille en surface. Le réflexe travaille en arrière-plan. Il gagne. <b>SWITCH installe un nouveau comportement par pratique quotidienne, en situation réelle.</b></p>
     </div>
+    <div class="midcta"><a class="btn primary" href="#form">Mesurer ce que ça me coûte →</a><span class="note">L'Audit d'Architecture · 60 min · gratuit</span></div>
   </div>
 </section>
 
 <!-- ===== ARCHITECTURE ===== -->
-<section>
+<section class="light">
   <div class="wrap">
     <div class="eyebrow">L'architecture SWITCH</div>
     <h2 class="sechead">Cinq couches.<br><span class="blue">Un seul système.</span></h2>
@@ -437,7 +502,7 @@
 </section>
 
 <!-- ===== POUR QUI ===== -->
-<section>
+<section class="light">
   <div class="wrap">
     <div class="eyebrow">Pour qui</div>
     <h2 class="sechead">SWITCH est conçu pour<br><span class="blue">une catégorie précise.</span></h2>
@@ -481,7 +546,7 @@
 </section>
 
 <!-- ===== AUDIT ===== -->
-<section id="audit">
+<section id="audit" class="light">
   <div class="wrap narrow">
     <div class="eyebrow">L'Audit d'Architecture</div>
     <h2 class="sechead">Un diagnostic froid.<br><span class="blue">Pas un pitch.</span></h2>
@@ -507,11 +572,12 @@
       <div class="sci"><div class="who">Forcer</div><div class="meta">Besoin de contrôle</div><p><b>Le Conquérant</b> · chasse le prochain deal sans consolider.<br><b>Le Contrôleur</b> · délègue rien, repasse derrière tout le monde.<br><b>La Machine</b> · règle tout en travaillant plus d'heures.</p></div>
     </div>
     <div class="scinote"><b>SWITCH · Identité choisie · Maîtrise de soi.</b> Un cadre de travail, pas une étude. Si aucun masque ne te décrit, on nomme le tien ensemble pendant l'Audit.</div>
+    <div class="midcta"><a class="btn primary" href="#form">Trouver mon masque à l'Audit →</a><span class="note">Il peut finir en refus. C'est voulu.</span></div>
   </div>
 </section>
 
 <!-- ===== FAQ ===== -->
-<section>
+<section class="light">
   <div class="wrap narrow">
     <div class="eyebrow">Questions fréquentes</div>
     <h2 class="sechead">Réponses directes.<br><span class="blue">Sans détour.</span></h2>
@@ -529,6 +595,7 @@
 <!-- ===== FINAL CTA ===== -->
 <div class="finalcta">
   <span class="cap">Capacité limitée · 12 participants actifs simultanés</span>
+  <p class="diag">Tant que tu agis par réflexe,<br><span class="blue">tu plafonnes au même endroit.</span></p>
   <h2>Le protocole commence ici.</h2>
   <p>Si t'opères sous ta capacité pis que t'es prêt à voir précisément ce que ton thermostat te coûte, prends un Audit d'Architecture. <b>60 minutes. Gratuit. On nomme le réflexe exact.</b> Tu repars avec un diagnostic clair. Avec ou sans SWITCH derrière.</p>
   <div class="btnrow" style="justify-content:center;">
@@ -543,6 +610,11 @@
     <div class="eyebrow" style="text-align:center;">Qualification pré-Audit · Étape 1</div>
     <h2 class="sechead" style="text-align:center;">Avant de te donner une place,<br><span class="blue">on qualifie.</span></h2>
     <p class="sintro" style="margin:18px auto 0; text-align:center;">L'Audit d'Architecture est gratuit (60 min · 1:1). Mais le temps de l'intervenant n'est pas illimité. Cette première étape prend 30 secondes. Tu reçois ensuite le formulaire de qualification complet. S'il montre que ton profil est calibré, tu reçois un lien de réservation sous 24 h. Sinon, on t'oriente vers la ressource appropriée. Sans pression.</p>
+    <div class="steps3">
+      <div class="st3"><div class="n">01</div><h3>Tu laisses tes coordonnées</h3><p>30 secondes. Juste en dessous.</p></div>
+      <div class="st3"><div class="n">02</div><h3>Tu remplis la qualification</h3><p>Je lis ton dossier. Si ton profil est calibré, tu reçois ton lien de réservation sous 24 h.</p></div>
+      <div class="st3"><div class="n">03</div><h3>On se parle 60 minutes</h3><p>1:1, gratuit. Tu repars avec un diagnostic. Avec ou sans SWITCH derrière.</p></div>
+    </div>
     <div class="ghl-embed">
       <iframe
         src="https://api.leadconnectorhq.com/widget/form/U6QPhQFNKZZe46VoYjcd"
