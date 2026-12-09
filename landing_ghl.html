@@ -184,14 +184,17 @@
      Cadrage a 34 % : la bande ne fait que ~340 px et les deux nappes de
      lumiere sont dans la moitie HAUTE de la plaque. Le centre reste noir,
      c'est la que le texte se pose. */
-  .souche{ border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-    padding:88px 7vw; text-align:center; background-color:var(--bg);
+  .souche{ padding:110px 7vw; text-align:center; background-color:var(--bg);
     background-image:
+      linear-gradient(to bottom, var(--bg) 0%, rgba(8,11,17,0) 26%, rgba(8,11,17,0) 74%, var(--bg) 100%),
       radial-gradient(62% 100% at 50% 44%, rgba(8,11,17,0.72) 0%, rgba(8,11,17,0.42) 58%, rgba(8,11,17,0.06) 100%),
       url('https://s1dupuis-spec.github.io/switch-landing/assets/lp-souche-reflet.jpg');
-    background-size:cover, cover;
-    background-position:center, center 84%;
+    background-size:cover, cover, cover;
+    background-position:center, center, center 84%;
     background-repeat:no-repeat; }
+  /* Transitions douces autour des bandes d'image (2026-12-08) */
+  .hero{ border-bottom:none; }
+  section:has(+ .finalcta){ border-bottom:none; }
   .souche p{ font-weight:700; font-size:clamp(26px,4vw,44px); line-height:1.22; letter-spacing:-1px; color:#fff; max-width:920px; margin:0 auto; }
   .souche .accent{ color:var(--blue); }
 
@@ -255,6 +258,7 @@
 
   /* ---- SCIENCE ---- */
   .scards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin-top:42px; }
+  @media(max-width:680px){ .scards{ grid-template-columns:1fr !important; } } /* .scards-2col-mobile */
   .sci{ background:var(--box); border:1px solid var(--line); border-radius:8px; padding:26px 24px; }
   .sci .who{ font-weight:700; font-size:19px; color:#fff; }
   .sci .meta{ font-family:"Menlo","SF Mono",ui-monospace,monospace; font-size:12px; letter-spacing:1px; color:var(--blue); margin:8px 0 14px; }
@@ -272,11 +276,11 @@
   details p{ font-size:17px; line-height:1.6; padding:0 0 24px; }
 
   /* ---- FINAL CTA ---- */
-  .finalcta{ text-align:center; padding:100px 7vw;
+  .finalcta{ text-align:center; padding:120px 7vw;
     background:
+      linear-gradient(to bottom, var(--bg) 0%, rgba(8,11,17,0) 26%, rgba(8,11,17,0) 74%, var(--box) 100%),
       radial-gradient(78% 100% at 50% 46%, rgba(8,11,17,0.93) 0%, rgba(8,11,17,0.80) 58%, rgba(8,11,17,0.62) 100%),
       radial-gradient(90% 120% at 50% 0%, rgba(46,120,180,0.22), rgba(10,14,20,0) 60%),
-      url('https://s1dupuis-spec.github.io/switch-landing/assets/lp-cta-lamelles.jpg') center center/cover no-repeat,
       var(--bg); }
   .finalcta .cap{ font-family:"Menlo","SF Mono",ui-monospace,monospace; font-size:14px; letter-spacing:2px; color:var(--blue-soft); border:1px solid var(--line); border-radius:30px; padding:9px 20px; display:inline-block; }
   .finalcta h2{ font-weight:800; font-size:clamp(30px,5vw,52px); letter-spacing:-1.4px; margin:30px auto 0; max-width:760px; line-height:1.05; }
@@ -327,98 +331,106 @@
 <!-- Floating reserve CTA (accès permanent, ajout seul) -->
 <div id="floatcta"><a href="#form">Réserver mon Audit d'Architecture</a></div>
 
-<!-- ===== HERO ===== (proposition 2026-12-06 : scène avant concept, zéro neuroscience) -->
+<!-- ===== HERO ===== -->
 <header class="hero">
   <div class="wrap inner">
-    <span class="badge">Pour les dirigeants qui plafonnent · 90 jours</span>
-    <h1>Tu avais préparé la décision.<br><span class="blue">En réunion, tu l'as reportée.</span></h1>
-    <p class="lede">De l'extérieur, tout est solide. À l'intérieur, tu négocies avec toi chaque matin. Si ça fait 12 mois ou plus que tu plafonnes au même niveau, ce n'est pas un manque de stratégie. Ni d'effort. C'est un ancien standard qui décide encore à ta place.</p>
-    <p class="lede">SWITCH est un protocole de 90 jours pour <b>les dirigeants qui veulent trancher, tenir leur autorité et tenir leur standard.</b></p>
+    <span class="badge">Protocole d'identité opérationnelle · 90 jours</span>
+    <h1>Ton plafond n'est pas stratégique.<br><span class="blue">Il est identitaire.</span></h1>
+    <p class="lede">SWITCH est un protocole de 90 jours pour <b>hommes performants qui plafonnent</b>. Pas un problème de stratégie. Pas un problème d'effort. Un problème d'architecture identitaire.</p>
     <div class="btnrow">
       <a class="btn primary" href="#form">Réserver mon Audit d'Architecture →</a>
     </div>
-    <p class="micro">60 minutes. Gratuit. On nomme le réflexe exact qui te freine. Tu repars avec un diagnostic. Avec ou sans SWITCH derrière.</p>
+    <p class="micro">60 minutes. Gratuit. On nomme le réflexe exact qui limite ton prix, tes décisions ou ton standard tenu. Tu repars avec un diagnostic. Avec ou sans SWITCH derrière.</p>
   </div>
 </header>
 
 <!-- ===== PHRASE SOUCHE ===== -->
 <div class="souche">
-  <p>Tu plafonnes pas à cause de tes efforts.<br>Tu plafonnes à cause de<br><span class="accent">l'identité que tu refuses de dépasser.</span></p>
+  <p>Tu plafonnes pas à cause de tes efforts.<br><span class="accent">Tu plafonnes à cause de l'identité que tu refuses de dépasser.</span></p>
 </div>
 
-<!-- ===== LES 4 RÉFLEXES ===== (2026-12-08 : 4 réflexes, une scène chacun, aucun chiffre) -->
+<!-- ===== SYMPTÔMES ===== -->
 <section id="symptomes">
   <div class="wrap">
-    <div class="eyebrow">Les 4 réflexes</div>
-    <h2 class="sechead">Sous pression,<br><span class="blue">tu agis par réflexe.</span></h2>
-    <p class="sintro">Quatre façons de redevenir l'ancienne version de toi au moment où ça compte. Si une seule scène te parle, l'Audit vaut la peine.</p>
+    <div class="eyebrow">Les symptômes</div>
+    <h2 class="sechead">Reconnais-tu un de ces<br><span class="blue">patterns ?</span></h2>
+    <p class="sintro">Quatre manifestations du même thermostat identitaire mal calibré. Des réflexes qui prennent le relais au moment où ça compte. Si un seul te parle, le diagnostic vaut la peine d'être posé.</p>
     <div class="cards3" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));">
-      <div class="scard"><div class="chip">S'effacer</div><h3>Tu coupes ton prix.</h3>
-        <p>Tu réduis avant qu'on te le demande. Ta voix baisse devant ton plus gros client. Tu dis oui à tout. Personne ne t'a rien demandé. C'est toi qui négocies contre toi.</p></div>
-      <div class="scard"><div class="chip">Se bloquer</div><h3>Tu reportes.</h3>
-        <p>Le dossier est prêt. Les chiffres aussi. Tu les refais une fois de plus. En réunion, tu dis «&nbsp;on s'en reparle la semaine prochaine&nbsp;». La décision finit par se prendre toute seule. Ou pas du tout.</p></div>
-      <div class="scard"><div class="chip">Reculer</div><h3>Tu évites.</h3>
-        <p>La conversation difficile attend depuis des mois. Tu protèges ce que tu as au lieu de risquer ce que tu veux. Quand le travail devient plate, une nouvelle idée arrive juste à temps.</p></div>
-      <div class="scard"><div class="chip">Forcer</div><h3>Tu fais tout toi-même.</h3>
-        <p>Tu repasses derrière ton équipe. Tu chasses le prochain contrat avant d'avoir consolidé le dernier. Quand ça coince, tu règles tout en travaillant plus d'heures.</p></div>
+      <div class="scard"><div class="chip">Forcer · La Machine</div><h3>Tu travailles plus.</h3>
+        <p>Quand ça coince, tu rajoutes des heures. Les soirs, les fins de semaine. Ça sauve la semaine. Ça règle rien du reste. Le problème revient, pis toi t'es plus fatigué.</p></div>
+      <div class="scard"><div class="chip">Se bloquer · Le Perfectionniste</div><h3>Tu polis encore.</h3>
+        <p>L'offre est presque prête. Depuis des mois. Une autre version, un autre détail. Tant que c'est pas parfait, personne peut le juger. Pis personne l'achète non plus.</p></div>
+      <div class="scard"><div class="chip">Reculer · Le Diplomate</div><h3>Tu évites la conversation.</h3>
+        <p>Tu sais exactement ce qui doit être dit. À ton associé, à ton employé, à ton client. Tu attends le bon moment. Il arrive jamais. Le problème grossit pendant que tu restes poli.</p></div>
+      <div class="scard"><div class="chip">S'effacer · Le Serviteur Surchargé</div><h3>Tu portes seul.</h3>
+        <p>Le poste que t'aurais dû combler il y a quatre mois. Tu connais le profil. T'as les ressources. Mais à chaque fois que tu vas publier l'offre, autre chose devient prioritaire. Tu portes la charge à la place.</p></div>
     </div>
-    <p class="footnote">Ne plus s'effacer. Ne plus se bloquer. Ne plus reculer. Ne plus forcer inutilement.<br><b>Ne plus agir par réflexe. Agir par choix.</b></p>
+    <p class="footnote">Ne plus s'effacer. Ne plus se bloquer. Ne plus reculer. Ne plus forcer inutilement. <b>Agir par choix.</b></p>
   </div>
 </section>
 
-<!-- ===== LE COÛT ===== (proposition 2026-12-06 : aucun cas composite, aucun chiffre inventé) -->
+<!-- ===== LE COÛT · TON CAS ===== (v1.2 : aucun cas composite, aucun chiffre emprunté) -->
 <section>
   <div class="wrap narrow">
-    <div class="eyebrow">Le coût</div>
-    <h2 class="sechead">Ce que ça te coûte,<br><span class="blue">fais le calcul toi-même.</span></h2>
-    <p style="margin-top:24px;"><b>Pas de cas inventé ici. Pas de chiffre emprunté.</b> Le seul chiffre qui compte, c'est le tien.</p>
-    <p style="margin-top:16px;">Pense à la dernière fois où tu as coupé ton prix sans qu'on te le demande. Où tu as reporté une décision que tu avais préparée. Où ta voix a baissé devant un client.</p>
+    <div class="eyebrow">Le coût · ton cas</div>
+    <h2 class="sechead">Ce que ton réflexe<br><span class="blue">te coûte.</span></h2>
+    <span class="casebadge" style="margin-top:24px;">Pas de cas inventé · pas de chiffre emprunté · le seul chiffre qui compte, c'est le tien</span>
+    <div class="bigquote">Tu dis oui. Tu factures la moitié.</div>
+    <p style="margin-top:24px;"><b>Tu ne perds pas d'argent parce que tu travailles pas assez. Tu en perds parce que tu travailles pour les autres.</b></p>
+    <p style="margin-top:16px;">Un client demande un petit ajustement. Tu le fais. Un employé est débordé. Tu reprends sa tâche. Un partenaire a besoin d'un coup de main. T'es là.</p>
+    <p style="margin-top:16px;">À la fin du mois, t'as tout donné. Ton agenda est plein. Ta facture, elle, a pas suivi. Personne t'a volé. T'as offert.</p>
+    <div class="hit">Combien d'heures par semaine ?<br>À combien de l'heure ?</div>
     <table>
-      <tr><th>La question</th><th>Ta réponse</th></tr>
-      <tr><td>Combien de fois par année cette scène revient ?</td><td><b>___ fois</b></td></tr>
-      <tr><td>Combien elle te coûte chaque fois ? Le rabais, le délai, le contrat qui part.</td><td><b>___ $</b></td></tr>
-      <tr><td>Multiplie.</td><td><b>___ $ par année</b></td></tr>
+      <tr><td style="font-size:18px;color:var(--white);padding-top:6px;"><b>Trois questions. Réponds-toi honnêtement.</b></td></tr>
+      <tr><td>Combien d’heures par semaine tu donnes sans les facturer ?</td></tr>
+      <tr><td>Combien vaut réellement une heure de ton temps ?</td></tr>
+      <tr><td>Multiplie ces deux chiffres par 48 semaines.</td></tr>
+      <tr><td><b>Combien d’argent tu laisses sur la table chaque année ?</b></td></tr>
     </table>
-    <div class="hit">Ce chiffre-là, on le pose ensemble pendant l'Audit.<br>En dollars canadiens. Sans l'arrondir.</div>
+    <div class="hit"><span style="color:var(--white);">Mais laisse-moi deviner…<br>Tu feras pas le calcul.<br>Pas parce que t’as pas le temps.</span><br>Parce que tu le sais déjà.<br><span style="color:var(--white);">Pis tant que tu vois pas le chiffre,</span> t’as pas à changer.</div>
+    <div class="mech">
+      <h3>Le mécanisme · pour ceux qui veulent comprendre</h3>
+      <p>Tu peux pas motiver un réflexe. Tu peux pas le discipliner. La discipline travaille en surface. Le réflexe travaille en arrière-plan. Il gagne. <b>SWITCH installe un nouveau comportement par pratique quotidienne, en situation réelle.</b></p>
+    </div>
   </div>
 </section>
 
-<!-- ===== LES 90 JOURS ===== (proposition 2026-12-06 : remplace les « 5 couches », zéro neuroscience) -->
+<!-- ===== ARCHITECTURE ===== -->
 <section>
   <div class="wrap">
-    <div class="eyebrow">Ce qu'on fait pendant 90 jours</div>
-    <h2 class="sechead">Cinq étapes.<br><span class="blue">Dans cet ordre.</span></h2>
-    <p class="sintro">Pas de théorie à apprendre. Un comportement à changer, puis à prouver.</p>
+    <div class="eyebrow">L'architecture SWITCH</div>
+    <h2 class="sechead">Cinq couches.<br><span class="blue">Un seul système.</span></h2>
+    <p class="sintro">SWITCH ne travaille pas tes habitudes de surface. Il restructure l'architecture identitaire qui les produit.</p>
     <div class="layers">
-      <div class="layer"><div class="num">01</div><div class="lc"><h3>Le diagnostic</h3>
-        <p>On part d'une scène précise. La décision reportée, le ton qui baisse, le prix coupé. On nomme le comportement exact qui revient. Pas une étiquette. Un moment.</p></div></div>
-      <div class="layer"><div class="num">02</div><div class="lc"><h3>Ton réflexe</h3>
-        <p>T'effacer. Te bloquer. Reculer. Forcer. On trouve celui qui décide le plus souvent à ta place.</p></div></div>
-      <div class="layer"><div class="num">03</div><div class="lc"><h3>Le masque que tu portes</h3>
-        <p>Chaque réflexe porte un masque, selon le terrain : l'argent, les gens, le temps. Le Bon Gars. Le Calculateur. Le Diplomate. La Machine. Douze en tout. Tu vas reconnaître le tien.</p></div></div>
-      <div class="layer"><div class="num">04</div><div class="lc"><h3>La pratique, chaque matin</h3>
-        <p>Douze minutes. Respirer lentement pour revenir au calme. Te parler à la troisième personne pour prendre du recul. Écrire d'avance ce que tu feras quand la scène reviendra : «&nbsp;si ça arrive, je fais ça&nbsp;».</p></div></div>
-      <div class="layer"><div class="num">05</div><div class="lc"><h3>Les Actes de Preuve</h3>
-        <p>En Phase 2, tu poses 3 Actes de Preuve. Des gestes réels, visibles, difficiles à défaire. Le prix annoncé sans rabais. La décision tranchée en réunion. Le non dit au client. En Phase 4, un Acte de Palier change quelque chose de durable : un contrat, un statut, un partenariat.</p></div></div>
+      <div class="layer"><div class="num">01</div><div class="lc"><h3>Diagnostic · Thermostat identitaire</h3>
+        <p>Ton setpoint identitaire. Le niveau que tu traites comme « habituel ». Tant qu'il n'est pas recalibré, tout dépassement déclenche une régulation automatique vers le bas.</p></div></div>
+      <div class="layer"><div class="num">02</div><div class="lc"><h3>Cartographie · Les 4 Réflexes</h3>
+        <p>S'effacer. Se bloquer. Reculer. Forcer. Chacun sert un besoin · l'approbation, la certitude, le confort, le contrôle. On les nomme. On les chiffre. Un participant a un réflexe dominant. Rarement deux.</p></div></div>
+      <div class="layer"><div class="num">03</div><div class="lc"><h3>Identification · Les 12 Masques</h3>
+        <p>Les versions de toi qui exécutent le réflexe, selon le terrain · l'argent, les gens, le temps. Le Bon Gars. Le Calculateur. Le Diplomate. La Machine. Et huit autres. Tu vas reconnaître le tien.</p></div></div>
+      <div class="layer"><div class="num">04</div><div class="lc"><h3>Pratique · Protocole C.O.R.E.</h3>
+        <p>Respiration lente pour revenir au calme. Self-Talk en troisième personne pour prendre du recul. Si… alors · tu écris d'avance ce que tu feras quand la scène reviendra. Douze minutes par jour.</p></div></div>
+      <div class="layer"><div class="num">05</div><div class="lc"><h3>Installation · L'Acte de Preuve · puis l'Acte de Palier</h3>
+        <p>En Phase 2, tu poses 3 Actes de Preuve irréversibles. En Phase 4, un Acte de Palier qui modifie une structure permanente · contrat, statut, capital, partenariat. Le retour en arrière devient mécaniquement coûteux.</p></div></div>
     </div>
     <div class="conseq">
-      <div><b>Conséquence 01 ·</b> Décision tranchée · sans négociation interne.</div>
+      <div><b>Conséquence 01 ·</b> Décision prise · sans négociation interne.</div>
       <div><b>Conséquence 02 ·</b> Autorité tenue · quelle que soit la pièce.</div>
       <div><b>Conséquence 03 ·</b> Standard tenu · sans justification.</div>
     </div>
   </div>
 </section>
 
-<!-- ===== CE QUE LE PROTOCOLE VISE ===== (2026-12-08 : visé, pas garanti) -->
+<!-- ===== CE QUE LES PARTICIPANTS OBSERVENT ===== -->
 <section class="plate split" style="--plate:url('https://s1dupuis-spec.github.io/switch-landing/assets/lp-couches-escalier.jpg')">
   <div class="wrap">
-    <div class="eyebrow">Ce que le protocole vise</div>
-    <h2 class="sechead">Pas des promesses.<br><span class="blue">Ce qu'on vise.</span></h2>
-    <p class="sintro">Visé, pas garanti. Chaque participant mesure le sien.</p>
+    <div class="eyebrow">Ce que les participants observent</div>
+    <h2 class="sechead">Pas des promesses.<br><span class="blue">Des conséquences mesurables.</span></h2>
+    <p class="sintro">Quand l'architecture interne change, le comportement change. Pas l'inverse.</p>
     <div class="res4">
       <div class="rcard"><h3><span class="arr">↗</span> Standard tenu</h3><p>Le prix qui était pensé est le prix qui est encaissé. Le décalage entre offre affichée et offre signée se ferme. La marge réelle remonte.</p></div>
-      <div class="rcard"><h3><span class="arr">↗</span> Décision tranchée</h3><p>La décision est prise. Tu l'annonces une fois. Le silence après fait une partie du travail.</p></div>
-      <div class="rcard"><h3><span class="arr">↗</span> Temps de reprise raccourci</h3><p>Le temps entre une contrariété professionnelle et la reprise se réduit. Tu le mesures toi-même, du premier jour au dernier.</p></div>
+      <div class="rcard"><h3><span class="arr">↗</span> Décision prise</h3><p>Le bruit mental qui précède chaque décision à enjeu disparaît. La décision est prise. Le corps suit.</p></div>
+      <div class="rcard"><h3><span class="arr">↗</span> Temps de reprise raccourci</h3><p>Le temps entre une contrariété professionnelle et la reprise opérationnelle se réduit. Tu rebondis pas par discipline · parce que le réflexe a changé.</p></div>
       <div class="rcard"><h3><span class="arr">↗</span> Autonomie au J90</h3><p>Plan de Maintenance v2 finalisé. 4 routines auto-portées sur 12 mois. Sortie par design · aucune dépendance post-programme.</p></div>
     </div>
   </div>
@@ -453,7 +465,7 @@
 <!-- ===== INTERVENANT · BIO (ajout seul) ===== -->
 <section id="intervenant">
   <div class="wrap narrow">
-    <img class="introphoto" src="https://s1dupuis-spec.github.io/switch-landing/assets/sebastien-blanc.jpg" alt="Sébastien Dupuis, fondateur de SWITCH" width="1254" height="1254">
+    <img class="introphoto" src="https://s1dupuis-spec.github.io/switch-landing/assets/sebastien-bureau.jpg" alt="Sébastien Dupuis, fondateur de SWITCH" width="1254" height="1254">
     <div class="eyebrow">L'intervenant</div>
     <h2 class="sechead">Moi, c'est <span class="blue">Sébastien.</span></h2>
     <p style="margin-top:22px;">Si t'es ici, c'est que quelque chose revient. Le même plafond, malgré tes efforts. Tu avances, tu fais les choses comme il faut, et ça bloque au même endroit.</p>
@@ -461,7 +473,7 @@
     <p style="margin-top:16px;">15 ans à la tête de mes centres sportifs. Puis une carrière en vente, jusqu'à diriger une boutique haut de gamme. Sur papier, tout roulait.</p>
     <p style="margin-top:16px;">En dedans, il y avait un mur. Je lisais, je me formais, je poussais plus fort. Le résultat revenait au même niveau.</p>
     <p style="margin-top:16px;">Le problème, c'était pas ma méthode. C'était mon identité. Quelque chose me ramenait à mon niveau habituel, tout seul. Un setpoint.</p>
-    <p class="hit" style="margin-top:30px;">Tu plafonnes pas à cause de tes efforts. Tu plafonnes à cause de l'identité que tu refuses de dépasser.</p>
+    <p class="hit" style="margin-top:30px;"><span style="color:var(--white);">Tu plafonnes pas à cause de tes efforts.</span><br>Tu plafonnes à cause de l'identité que tu refuses de dépasser.</p>
     <p style="margin-top:30px;">J'ai construit SWITCH pour ça. Un protocole d'identité opérationnelle. 90 jours pour installer un nouveau setpoint en décision, en autorité et en standard tenu.</p>
     <p style="margin-top:16px;">Pas une promesse de résultat. Un diagnostic, une installation, une sortie autonome au J90.</p>
     <p style="margin-top:16px;">Si ton plafond est identitaire, l'Audit d'Architecture le nomme. <b>60 minutes, gratuit. Il peut finir en refus.</b></p>
@@ -482,27 +494,19 @@
   </div>
 </section>
 
-<!-- ===== LES 12 MASQUES ===== (2026-12-08 : remplace la section scientifique, DR10) -->
-<section id="masques">
+<!-- ===== L'ARCHITECTURE IDENTITAIRE ===== (v1.2 : remplace la section science, zéro neuroscience) -->
+<section>
   <div class="wrap">
-    <div class="eyebrow">4 réflexes · 12 masques · 1 identité choisie</div>
-    <h2 class="sechead">Chaque réflexe porte un masque.<br><span class="blue">Tu vas reconnaître le tien.</span></h2>
-    <p class="sintro">Le masque, c'est la version de toi qui prend le relais sous pression. Elle change selon le terrain : l'argent, les gens, le temps.</p>
-    <div class="scards" style="grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));">
-      <div class="sci"><div class="who">Le Bon Gars</div><div class="meta">S'effacer · Argent</div><p>Baisse son prix avant qu'on le demande.</p></div>
-      <div class="sci"><div class="who">Le Caméléon</div><div class="meta">S'effacer · Gens</div><p>Change d'avis selon qui est devant lui.</p></div>
-      <div class="sci"><div class="who">Le Serviteur Surchargé</div><div class="meta">S'effacer · Temps</div><p>Dit oui à tout, facture la moitié.</p></div>
-      <div class="sci"><div class="who">Le Calculateur</div><div class="meta">Se bloquer · Argent</div><p>Refait ses chiffres, signe jamais.</p></div>
-      <div class="sci"><div class="who">L'Expert Posé</div><div class="meta">Se bloquer · Gens</div><p>Explique au lieu de décider.</p></div>
-      <div class="sci"><div class="who">Le Perfectionniste</div><div class="meta">Se bloquer · Temps</div><p>« Presque prêt » depuis 14 mois.</p></div>
-      <div class="sci"><div class="who">Le Prudent</div><div class="meta">Reculer · Argent</div><p>Protège l'acquis, refuse le risque.</p></div>
-      <div class="sci"><div class="who">Le Diplomate</div><div class="meta">Reculer · Gens</div><p>Évite la conversation difficile.</p></div>
-      <div class="sci"><div class="who">L'Opportuniste</div><div class="meta">Reculer · Temps</div><p>Saute sur la nouvelle idée, fuit la job plate.</p></div>
-      <div class="sci"><div class="who">Le Conquérant</div><div class="meta">Forcer · Argent</div><p>Chasse le prochain deal sans consolider.</p></div>
-      <div class="sci"><div class="who">Le Contrôleur</div><div class="meta">Forcer · Gens</div><p>Délègue rien, repasse derrière tout le monde.</p></div>
-      <div class="sci"><div class="who">La Machine</div><div class="meta">Forcer · Temps</div><p>Règle tout en travaillant plus d'heures.</p></div>
+    <div class="eyebrow">L'architecture identitaire</div>
+    <h2 class="sechead">4 réflexes. 12 masques.<br><span class="blue">1 identité choisie.</span></h2>
+    <p class="sintro">Sous pression, tu reviens à un réflexe. Chaque réflexe porte un masque, selon le terrain · l'argent, les gens, le temps.</p>
+    <div class="scards" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <div class="sci"><div class="who">S'effacer</div><div class="meta">Besoin d'approbation</div><p><b>Le Bon Gars</b> · baisse son prix avant qu'on le demande.<br><b>Le Caméléon</b> · change d'avis selon qui est devant lui.<br><b>Le Serviteur Surchargé</b> · dit oui à tout, facture la moitié.</p></div>
+      <div class="sci"><div class="who">Se bloquer</div><div class="meta">Besoin de certitude</div><p><b>Le Calculateur</b> · refait ses chiffres, signe jamais.<br><b>L'Expert Posé</b> · explique au lieu de décider.<br><b>Le Perfectionniste</b> · « presque prêt » depuis 14 mois.</p></div>
+      <div class="sci"><div class="who">Reculer</div><div class="meta">Besoin de confort</div><p><b>Le Prudent</b> · protège l'acquis, refuse le risque.<br><b>Le Diplomate</b> · évite la conversation difficile.<br><b>L'Opportuniste</b> · saute sur la nouvelle idée, fuit la job plate.</p></div>
+      <div class="sci"><div class="who">Forcer</div><div class="meta">Besoin de contrôle</div><p><b>Le Conquérant</b> · chasse le prochain deal sans consolider.<br><b>Le Contrôleur</b> · délègue rien, repasse derrière tout le monde.<br><b>La Machine</b> · règle tout en travaillant plus d'heures.</p></div>
     </div>
-    <div class="scinote"><b>SWITCH · Identité choisie · Maîtrise de soi.</b> Si aucun masque ne te décrit, on nomme le tien avec tes mots pendant l'Audit. La grille sert à te reconnaître, pas à te classer pour la vie.</div>
+    <div class="scinote"><b>SWITCH · Identité choisie · Maîtrise de soi.</b> Un cadre de travail, pas une étude. Si aucun masque ne te décrit, on nomme le tien ensemble pendant l'Audit.</div>
   </div>
 </section>
 
@@ -512,8 +516,8 @@
     <div class="eyebrow">Questions fréquentes</div>
     <h2 class="sechead">Réponses directes.<br><span class="blue">Sans détour.</span></h2>
     <div class="faq">
-      <details><summary>Combien de temps dure SWITCH ?</summary><p>Le protocole complet dure 90 jours. 4 phases · J1-J21 Activation · J22-J45 Consolidation · J46-J75 Densité · J76-J90 Généralisation. 5 audits 1:1 datés. 12 livrets hebdomadaires. Journal quotidien. Une pratique répétée chaque jour, en situation réelle. Pas de la magie.</p></details>
-      <details><summary>Est-ce que c'est de l'hypnose ou du coaching ?</summary><p>Ni l'un ni l'autre. SWITCH est un protocole de reprogrammation identitaire. Chaque matin, tu respires lentement pour revenir au calme, tu te parles à la troisième personne pour prendre du recul, et tu écris d'avance ce que tu feras quand la scène reviendra. Puis tu poses des Actes de Preuve, des gestes réels et difficiles à défaire.</p></details>
+      <details><summary>Combien de temps dure SWITCH ?</summary><p>Le protocole complet dure 90 jours. 4 phases · J1-J21 Activation · J22-J45 Consolidation · J46-J75 Densité · J76-J90 Généralisation. 5 audits 1:1 datés. 12 livrets hebdomadaires. Journal quotidien. C'est de la pratique, en situation réelle. Pas de la magie.</p></details>
+      <details><summary>Est-ce que c'est de l'hypnose ou du coaching ?</summary><p>Ni l'un ni l'autre. SWITCH est un protocole de reprogrammation identitaire. Le système combine le diagnostic de ton réflexe dominant, une respiration lente, le Self-Talk en troisième personne, le Si… alors, et des Actes de Preuve posés en situation réelle.</p></details>
       <details><summary>Est-ce que SWITCH est de la thérapie ?</summary><p>Non. SWITCH offre des services de coaching en performance et en développement personnel. Ces services ne constituent pas un traitement de santé mentale et ne visent ni à diagnostiquer ni à traiter un trouble mental ou une situation de détresse psychologique. Il ne traite pas de troubles mentaux, ne pose pas de diagnostic clinique, et ne remplace pas un suivi clinique. SWITCH n'est ni un conseil juridique, ni un conseil financier, ni un conseil matrimonial. Si tu vis une détresse significative, c'est un professionnel qualifié de l'OPQ qu'il te faut.</p></details>
       <details><summary>Est-ce compatible avec un business actif ?</summary><p>Oui. SWITCH a été conçu pour ça. 12 minutes de Daily Code par jour, capture quotidienne (5-10 min), Livret hebdomadaire (1h-1h30). Compte 30 à 45 minutes par jour pour un participant assidu. Les 5 audits 1:1 sont datés sur les 5 points de bascule.</p></details>
       <details><summary>Quel est le format exact du protocole ?</summary><p>Strictement 1:1. 5 audits individuels datés (J3, J21, J45, J70, J90). 12 Livrets hebdomadaires. 1 Manuel Opérationnel 88 pages. 1 Journal 12 Semaines (132 pages). 1 Plan de Maintenance 12 mois post-J90. Plafond strict · 12 participants actifs simultanés.</p></details>
@@ -526,7 +530,7 @@
 <div class="finalcta">
   <span class="cap">Capacité limitée · 12 participants actifs simultanés</span>
   <h2>Le protocole commence ici.</h2>
-  <p>Si t'opères sous ta capacité pis que t'es prêt à voir précisément ce que ton thermostat te coûte, prends un Audit d'Architecture. <b>60 minutes. Gratuit. On identifie le réflexe exact.</b> Tu repars avec un diagnostic clair. Avec ou sans SWITCH derrière.</p>
+  <p>Si t'opères sous ta capacité pis que t'es prêt à voir précisément ce que ton thermostat te coûte, prends un Audit d'Architecture. <b>60 minutes. Gratuit. On nomme le réflexe exact.</b> Tu repars avec un diagnostic clair. Avec ou sans SWITCH derrière.</p>
   <div class="btnrow" style="justify-content:center;">
     <a class="btn primary" href="#form">Réserver mon Audit d'Architecture →</a>
   </div>
