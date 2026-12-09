@@ -97,6 +97,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* ---- Typo, contraste et sections claires repris de la landing (2026-12-09) ---- */
+  /* GHL pose un calque de fond pâle (.bgCover) devant le fond du body : on le rend transparent */
+  .bgCover{ background:transparent !important; }
+  html{ background:#080b11; }
   body, .btn, input, select, textarea{ font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif; }
   :root{ --txt:#e2e8ed; --grey:#9aa6b2; }
   h1, .sec h2, .success h2{ font-family:"Anton", Impact, "Helvetica Neue", sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:-0.02em; }
