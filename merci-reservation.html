@@ -61,6 +61,32 @@
   .fline{ font-size:13px; color:var(--grey); margin-top:8px; }
   .legal{ font-size:12px; line-height:1.7; color:var(--grey); margin-top:20px; max-width:880px; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ---- Typo, contraste et section claire repris de la landing (2026-12-09) ---- */
+  /* GHL pose un calque de fond pâle (.bgCover) devant le fond du body : on le rend transparent */
+  .bgCover{ background:transparent !important; }
+  html{ background:#080b11; }
+  body{ font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif; }
+  :root{ --txt:#e2e8ed; --grey:#9aa6b2; }
+  main{ display:block; padding:64px 7vw 72px; }
+  .card{ margin:0 auto; }
+  h1{ font-family:"Anton", Impact, "Helvetica Neue", sans-serif; font-weight:400; text-transform:uppercase;
+    letter-spacing:-0.02em; font-size:clamp(46px,7.4vw,84px); line-height:1.0; }
+  .eyebrow{ font-family:"Roboto",sans-serif; font-weight:600; font-size:12px; letter-spacing:2.2px; }
+  .lede{ line-height:1.6; }
+
+  /* Les 3 étapes sur une bande claire pleine largeur, comme les sections claires de la landing */
+  .band.light{ background:#f4f7fa; box-shadow:0 0 0 100vmax #f4f7fa; clip-path:inset(0 -100vmax);
+    margin-top:56px; padding:52px 0 56px; }
+  .band.light .steps{ margin-top:0; border-top:1px solid rgba(8,11,17,0.12); }
+  .band.light .step{ border-bottom:1px solid rgba(8,11,17,0.12); }
+  .band.light .step .n{ font-family:"Anton", Impact, sans-serif; font-size:30px; line-height:1; color:#1a7fc0; min-width:46px; padding-top:0; }
+  .band.light .step .b{ color:#3b4656; }
+  .band.light .step .b b{ color:#080b11; }
+  .close{ margin-top:52px; font-size:clamp(19px,2.3vw,22px); line-height:1.5; }
+  footer{ border-top:none; }
+</style>
 </head>
 <body>
 
@@ -78,10 +104,12 @@
     <h1>C'est réservé.<br>Ton rendez-vous est bloqué<span class="pt">.</span></h1>
     <p class="lede">Tu recevras la <b>confirmation et l'invitation</b> par courriel d'ici quelques minutes. Mets le rendez-vous à ton agenda tout de suite.</p>
 
+    <div class="band light">
     <div class="steps">
       <div class="step"><div class="n">01</div><div class="b"><b>Confirmation par courriel</b> · avec le lien de l'appel. Regarde tes indésirables si rien sous 5 minutes.</div></div>
       <div class="step"><div class="n">02</div><div class="b"><b>Bloque ton rendez-vous à ton agenda.</b> Un audit, ça se prépare en y étant. Présent, pas en transit.</div></div>
       <div class="step"><div class="n">03</div><div class="b"><b>Viens avec un cas précis.</b> Un moment récent où tu as opéré sous ta capacité. La scène brute, pas l'analyse.</div></div>
+    </div>
     </div>
 
     <p class="close">60 minutes pour cartographier ton système. On nomme le réflexe, on chiffre ce qu'il te coûte. Tu repars avec un diagnostic, avec ou sans SWITCH derrière.</p>
