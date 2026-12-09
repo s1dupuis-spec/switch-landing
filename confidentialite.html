@@ -103,6 +103,34 @@
     a{ color:var(--blue-soft); }
   }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ---- Typo, contraste et sections claires repris de la landing (2026-12-09) ---- */
+  /* GHL pose un calque de fond pâle (.bgCover) devant le fond du body : on le rend transparent */
+  .bgCover{ background:transparent !important; }
+  html{ background:#080b11; }
+  body{ font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif; }
+  :root{ --txt:#e2e8ed; --grey:#9aa6b2; }
+  .hero h1, section h2{ font-family:"Anton", Impact, "Helvetica Neue", sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:-0.02em; }
+  .hero h1{ font-size:clamp(52px,8.4vw,96px); line-height:1.0; }
+  section h2{ font-size:clamp(34px,5vw,56px); line-height:1.04; }
+  .eyebrow, .doctag{ font-family:"Roboto",sans-serif; font-weight:600; font-size:12px; letter-spacing:2.2px; }
+  p{ line-height:1.65; }
+
+  /* Sections paires en clair pleine largeur, en alternance avec les sombres */
+  section.light{ --white:#080b11; --txt:#3b4656; --grey:#5d6877; --blue-soft:#1a6ea0;
+    --line:rgba(8,11,17,0.12); --box:#ffffff;
+    background:#f4f7fa; color:var(--white); border-bottom:none;
+    box-shadow:0 0 0 100vmax #f4f7fa; clip-path:inset(0 -100vmax); }
+  section.light + section{ border-top:none; }
+  section.light h2{ color:#080b11; }
+  section.light .eyebrow, section.light h3, section.light .blue{ color:#1a7fc0; }
+  section.light td b{ color:#080b11; }
+  section.light .callout{ box-shadow:0 1px 2px rgba(8,11,17,0.06), 0 8px 24px rgba(8,11,17,0.05); }
+  section.light ul.b li::before{ background:#1a7fc0; }
+  section.light ol.n li::before{ color:#1a7fc0; }
+  .hero{ border-bottom:none; }
+</style>
 </head>
 <body>
 
@@ -131,7 +159,7 @@
   </section>
 
   <!-- 02 -->
-  <section>
+  <section class="light">
     <div class="eyebrow">02 · Ce qu'on collecte</div>
     <h2>Données reçues, rien de plus</h2>
 
@@ -169,7 +197,7 @@
   </section>
 
   <!-- 04 -->
-  <section>
+  <section class="light">
     <div class="eyebrow">04 · Consentement SMS · A2P 10DLC</div>
     <h2>Conformité réglementaire nord-américaine</h2>
     <p>En fournissant ton numéro de téléphone, tu consens à recevoir des messages SMS de la part de SWITCH, limités à 3 catégories :</p>
@@ -201,7 +229,7 @@
   </section>
 
   <!-- 06 -->
-  <section>
+  <section class="light">
     <div class="eyebrow">06 · Sécurité des données</div>
     <h2>Mesures techniques et organisationnelles</h2>
     <p>SWITCH applique des mesures techniques et organisationnelles raisonnables pour protéger tes données :</p>
@@ -232,7 +260,7 @@
   </section>
 
   <!-- 08 -->
-  <section>
+  <section class="light">
     <div class="eyebrow">08 · Contact</div>
     <h2>Question, exercice de droit, signalement</h2>
     <p>Pour toute question relative à cette politique de confidentialité ou pour exercer un de tes droits :</p>
