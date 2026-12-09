@@ -112,6 +112,37 @@
     a{ color:var(--blue-soft); }
   }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ---- Typo, contraste et sections claires repris de la landing (2026-12-09) ---- */
+  /* GHL pose un calque de fond pâle (.bgCover) devant le fond du body : on le rend transparent */
+  .bgCover{ background:transparent !important; }
+  html{ background:#080b11; }
+  body{ font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif; }
+  :root{ --txt:#e2e8ed; --grey:#9aa6b2; }
+  .hero h1, section h2, .price .amt{ font-family:"Anton", Impact, "Helvetica Neue", sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:-0.02em; }
+  .hero h1{ font-size:clamp(52px,8.4vw,96px); line-height:1.0; }
+  section h2{ font-size:clamp(32px,4.8vw,54px); line-height:1.04; }
+  .price .amt{ font-size:48px; }
+  .eyebrow, .doctag{ font-family:"Roboto",sans-serif; font-weight:600; font-size:12px; letter-spacing:2.2px; }
+  p{ line-height:1.65; }
+  .hero{ border-bottom:none; }
+
+  /* Sections paires en clair pleine largeur, en alternance avec les sombres */
+  section.light{ --white:#080b11; --txt:#3b4656; --grey:#5d6877; --blue-soft:#1a6ea0;
+    --line:rgba(8,11,17,0.12); --box:#ffffff;
+    background:#f4f7fa; color:var(--white); border-bottom:none;
+    box-shadow:0 0 0 100vmax #f4f7fa; clip-path:inset(0 -100vmax); }
+  section.light + section{ border-top:none; }
+  section.light h2, section.light td b, section.light .price .amt{ color:#080b11; }
+  section.light .eyebrow, section.light h3, section.light .blue, section.light .callout .clabel{ color:#1a7fc0; }
+  section.light .callout.warn .clabel{ color:#a8730f; }
+  section.light .callout, section.light .price{ box-shadow:0 1px 2px rgba(8,11,17,0.06), 0 8px 24px rgba(8,11,17,0.05); }
+  section.light .price{ background:#ffffff; }
+  section.light .concepts span{ color:#3b4656; box-shadow:0 1px 2px rgba(8,11,17,0.06); }
+  section.light ul.b li::before{ background:#1a7fc0; }
+  section.light ol.n li::before{ color:#1a7fc0; }
+</style>
 
 <nav class="nav">
   <span class="wm">S&#8226;W&#8226;I&#8226;T&#8226;C&#8226;H</span>
@@ -138,7 +169,7 @@
   </section>
 
   <!-- 02 -->
-  <section>
+  <section class="light">
     <div class="eyebrow">02 · Services SWITCH</div>
     <h2>Ce qu'est SWITCH · ce que SWITCH n'est pas</h2>
 
@@ -173,7 +204,7 @@
   </section>
 
   <!-- 04 -->
-  <section>
+  <section class="light">
     <div class="eyebrow">04 · Tarifs et modalités de paiement</div>
     <h2>CAD · paiement unique · conditions de réservation</h2>
     <p><b>Audit d'Architecture · gratuit.</b> Aucun paiement requis pour l'appel de qualification de 60 minutes.</p>
@@ -221,7 +252,7 @@
   </section>
 
   <!-- 06 -->
-  <section>
+  <section class="light">
     <div class="eyebrow">06 · Consentement SMS · A2P 10DLC</div>
     <h2>Conformité réglementaire nord-américaine</h2>
     <p>En fournissant ton numéro de téléphone via un formulaire SWITCH ou en cochant la case de consentement SMS, tu acceptes de recevoir des messages SMS de la part de <b>Programme SWITCH par Sébastien Dupuis</b>.</p>
@@ -272,7 +303,7 @@
   </section>
 
   <!-- 08 -->
-  <section>
+  <section class="light">
     <div class="eyebrow">08 · Limitation de responsabilité</div>
     <h2>Cadre des responsabilités SWITCH</h2>
     <p>SWITCH s'engage à fournir ses services avec sérieux, rigueur et conformité au protocole décrit dans ses documents officiels.</p>
@@ -305,7 +336,7 @@
   </section>
 
   <!-- 10 -->
-  <section>
+  <section class="light">
     <div class="eyebrow">10 · Modifications des conditions</div>
     <h2>Versions · notification</h2>
     <p>SWITCH peut mettre à jour ces Conditions d'utilisation à mesure que les services évoluent ou que la réglementation change.</p>
