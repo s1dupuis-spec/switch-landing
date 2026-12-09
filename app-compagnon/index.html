@@ -89,14 +89,13 @@
     <input id="obPrenom" type="text" placeholder="Prénom" autocomplete="given-name">
     <label class="q">Date J1 (début du protocole)</label>
     <input id="obJ1" type="date">
-    <label class="q">Ton Bug dominant</label>
+    <label class="q">Ton réflexe dominant</label>
     <select id="obBug">
       <option value="" disabled selected>Choisis...</option>
-      <option value="B1">B1 · Auto-Réduction</option>
-      <option value="B2">B2 · Justification</option>
-      <option value="B3">B3 · Dilution d'Autorité</option>
-      <option value="B4">B4 · Perfectionnisme</option>
-      <option value="B5">B5 · Sur-Service</option>
+      <option value="effacer">S'effacer · besoin d'approbation</option>
+      <option value="bloquer">Se bloquer · besoin de certitude</option>
+      <option value="reculer">Reculer · besoin de confort</option>
+      <option value="forcer">Forcer · besoin de contrôle</option>
     </select>
     <label class="q">Heure de ton C.O.R.E.</label>
     <input id="obHeure" type="time" value="06:30">
@@ -116,7 +115,7 @@
 
     <div class="card rebound" id="hRebound" style="display:none;">
       <h2 style="color:var(--blue);">Fenêtre Rebound</h2>
-      Entre J18 et J22, ton bug dominant se sur-active. C'est le Rebound. C'est le signe que le travail prend.
+      Autour de J21, ton réflexe dominant revient fort. C'est le Rebound. Le doute fait partie du travail.
     </div>
 
     <div class="card" id="hCoreCard">
@@ -141,7 +140,7 @@
       <div id="jCore" style="font-size:18px;margin-top:4px;">Pas encore.</div>
     </div>
     <label class="q">Acte de Preuve <span class="muted" style="font-weight:400;">(Phase 2+)</span></label>
-    <textarea id="jActe" placeholder="Action irréversible, coût documenté, liée à ton bug."></textarea>
+    <textarea id="jActe" placeholder="Action irréversible, coût documenté, liée à ton réflexe."></textarea>
     <label class="q">Recovery Time</label>
     <input id="jRecovery" type="text" placeholder="Ex : revenu solide en 25 min après la mauvaise nouvelle.">
     <label class="q">Mot du jour</label>
@@ -194,14 +193,14 @@
 
 <script>
 const SELFTALK={
-  B1:["[P] affiche son prix plein.","[P] se tait après."],
-  B2:["[P] laisse le silence faire son travail."],
-  B3:["[P] tient son registre quelle que soit la pièce."],
-  B4:["[P] livre au standard demandé.","[P] ferme."],
-  B5:["[P] porte ce qui est à lui.","[P] laisse le reste."]
+  effacer:["[P] affiche son prix plein.","[P] se tait après."],
+  bloquer:["[P] décide avec ce qu'il sait.","[P] avance."],
+  reculer:["[P] ouvre la conversation.","[P] reste dedans."],
+  forcer:["[P] ralentit.","[P] laisse les autres porter leur part."]
 };
-const BUGNAME={B1:"Auto-Réduction",B2:"Justification",B3:"Dilution d'Autorité",B4:"Perfectionnisme",B5:"Sur-Service"};
-const SEMAINES=["Diagnostic","Bug Dominant","Code Racine","Rebound","Nouveau Niveau","Acte de Preuve","Densité","Cartographie","Recalibrage","Directive Exécutive","Acte de Palier","Autonomie Post-Programme"];
+const BUGNAME={effacer:"S'effacer",bloquer:"Se bloquer",reculer:"Reculer",forcer:"Forcer"};
+const OLDBUG={B1:"effacer",B3:"effacer",B5:"effacer",B2:"bloquer",B4:"bloquer"};
+const SEMAINES=["Diagnostic","Réflexe Dominant","Code Racine","Rebound","Nouveau Niveau","Acte de Preuve","Densité","Cartographie","Recalibrage","Directive Exécutive","Acte de Palier","Autonomie Post-Programme"];
 const AUDITS=[{n:"01",j:3},{n:"02",j:21},{n:"03",j:45},{n:"04",j:70},{n:"05",j:90}];
 const RED_WORDS=/(suicide|me faire du mal|en finir|d[ée]sespoir|plus envie de vivre|panique)/i;
 
@@ -221,7 +220,7 @@ function go(s){document.querySelectorAll('.screen').forEach(e=>e.classList.remov
 
 function saveOnboard(){
   const prenom=obPrenom.value.trim(),j1=obJ1.value,bug=obBug.value,heure=obHeure.value;
-  if(!prenom||!j1||!bug){alert("Remplis prénom, date J1 et bug dominant.");return;}
+  if(!prenom||!j1||!bug){alert("Remplis prénom, date J1 et réflexe dominant.");return;}
   S={prenom,dateJ1:j1,bug,heureCore:heure,entries:{}};save();
   document.getElementById('nav').style.display='flex';go('Home');
 }
@@ -255,7 +254,7 @@ function runPhase(){
   csPhase.textContent=p.label;csTitle.textContent=Math.round(p.dur/60)+" minutes";
   csNext.textContent=core.phase<2?"Phase suivante":"Terminer";
   // body per phase
-  if(p.key==="O"){const ph=(SELFTALK[S.bug]||[]).map(x=>x.replaceAll('[P]',S.prenom)).join(" ");csBody.innerHTML='<span class="muted mono">Yeux fermés. 3e personne.</span><br><br>'+ph;}
+  if(p.key==="O"){const ph=(SELFTALK[OLDBUG[S.bug]||S.bug]||[]).map(x=>x.replaceAll('[P]',S.prenom)).join(" ");csBody.innerHTML='<span class="muted mono">Yeux fermés. 3e personne.</span><br><br>'+ph;}
   else if(p.key==="R"){csBody.innerHTML='<input id="csIntention" type="text" placeholder="Si..., alors..." style="margin-top:6px;">';
     const pre=(S.entries[todayKey()]||{}).intention;if(pre)setTimeout(()=>{const el=document.getElementById('csIntention');if(el)el.value=pre;},30);}
   else csBody.textContent=p.body;
