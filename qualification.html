@@ -52,7 +52,7 @@
   .field .req{ color:var(--blue); }
   .field .hint{ display:block; font-size:13px; color:var(--grey); margin-top:6px; line-height:1.5; }
 
-  input[type=text], select, textarea{
+  input[type=text], input[type=email], input[type=tel], select, textarea{
     width:100%; margin-top:12px; background:var(--box); color:var(--white);
     border:1px solid var(--line); border-radius:9px; padding:14px 15px; font-size:16px;
     font-family:inherit; -webkit-appearance:none; appearance:none;
@@ -93,6 +93,35 @@
   .fwm{ color:var(--blue); font-weight:800; font-size:16px; letter-spacing:3px; }
   .fline{ font-size:13px; color:var(--grey); margin-top:8px; }
   .legal{ font-size:12px; line-height:1.7; color:var(--grey); margin-top:20px; max-width:880px; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ---- Typo, contraste et sections claires repris de la landing (2026-12-09) ---- */
+  body, .btn, input, select, textarea{ font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif; }
+  :root{ --txt:#e2e8ed; --grey:#9aa6b2; }
+  h1, .sec h2, .success h2{ font-family:"Anton", Impact, "Helvetica Neue", sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:-0.02em; }
+  h1{ font-size:clamp(42px,6.4vw,72px); line-height:1.02; }
+  .sec h2{ font-size:clamp(28px,4vw,40px); line-height:1.05; color:var(--white); letter-spacing:-0.01em; }
+  .sec .stime{ font-size:13px; margin-top:8px; }
+  .success h2{ font-size:clamp(36px,5.6vw,60px); line-height:1.04; }
+  .eyebrow{ font-family:"Roboto",sans-serif; font-weight:600; font-size:12px; letter-spacing:2.2px; }
+  .btn{ border-radius:999px; font-weight:600; letter-spacing:0.2px; }
+  .btn.primary{ box-shadow:0 0 40px rgba(46,159,224,0.28); transition:transform .12s ease, background .15s ease; }
+  .btn.primary:hover{ background:#46aeea; transform:translateY(-2px); }
+
+  /* Sections claires pleine largeur, en alternance avec les sombres */
+  .sec.light{ --white:#080b11; --txt:#3b4656; --grey:#5d6877; --blue-soft:#1a6ea0;
+    --line:rgba(8,11,17,0.12); --box:#ffffff;
+    background:#f4f7fa; color:var(--white); border-top:none;
+    box-shadow:0 0 0 100vmax #f4f7fa; clip-path:inset(0 -100vmax);
+    margin-top:56px; padding:46px 0 52px; }
+  .sec.light + .sec{ border-top:none; margin-top:0; padding-top:56px; }
+  .sec.light .req{ color:#1a7fc0; }
+  .sec.light input::placeholder, .sec.light textarea::placeholder{ color:#8a95a3; }
+  .sec.light .opt{ box-shadow:0 1px 2px rgba(8,11,17,0.06); }
+  .sec.light .opt:hover{ border-color:rgba(26,127,192,0.55); }
+  .sec.light select{ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231a6ea0' stroke-width='3'><path d='M6 9l6 6 6-6'/></svg>"); }
+  .sec.light input:focus, .sec.light select:focus, .sec.light textarea:focus{ border-color:#1a7fc0; box-shadow:0 0 0 3px rgba(26,127,192,0.15); }
 </style>
 </head>
 <body>
@@ -153,7 +182,7 @@
       </div>
 
       <!-- SECTION 02 -->
-      <div class="sec">
+      <div class="sec light">
         <h2>02 · Profil professionnel</h2>
         <div class="stime">1 minute</div>
 
@@ -219,7 +248,7 @@
       </div>
 
       <!-- SECTION 04 -->
-      <div class="sec">
+      <div class="sec light">
         <h2>04 · Capacité opérationnelle</h2>
         <div class="stime">1 min 30</div>
 
@@ -281,7 +310,7 @@
       </div>
 
       <!-- SECTION 06 -->
-      <div class="sec">
+      <div class="sec light">
         <h2>06 · Disponibilité d'appel</h2>
         <div class="stime">20 secondes</div>
 
