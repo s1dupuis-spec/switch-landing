@@ -66,12 +66,16 @@
     #floatcta.show{ transform:translateY(0); }
     #floatcta a{ display:block; text-align:center; font-size:16px; padding:16px 20px; }
   }
-  /* ---- Portrait intervenant (ajout seul) ---- */
-  .introphoto{ float:right; width:300px; height:300px; object-fit:cover; object-position:50% 30%;
-    border-radius:12px; border:1px solid var(--line); margin:6px 0 22px 36px;
-    box-shadow:0 20px 60px rgba(0,0,0,0.42); }
+  /* ---- Portrait intervenant (2026-12-11) ----
+     Le titre et la photo sont cote a cote dans une grille : avec l'ancien float,
+     « Sebastien. » tombait sous la photo, decroche de « Moi, c'est ». */
+  .introhead{ display:grid; grid-template-columns:1fr 260px; gap:36px; align-items:center; }
+  .introhead .sechead{ font-size:clamp(40px,5.6vw,66px); margin-bottom:0; }
+  .introphoto{ display:block; width:260px; height:260px; object-fit:cover; object-position:50% 22%;
+    border-radius:12px; border:1px solid var(--line); box-shadow:0 20px 60px rgba(0,0,0,0.42); }
   @media(max-width:680px){
-    .introphoto{ float:none; display:block; width:100%; max-width:280px; height:auto; aspect-ratio:1/1; margin:0 0 26px 0; }
+    .introhead{ grid-template-columns:1fr; gap:26px; }
+    .introphoto{ order:-1; width:100%; max-width:280px; height:auto; aspect-ratio:1/1; }
   }
   .btnrow{ display:flex; flex-wrap:wrap; gap:16px; margin-top:38px; }
 
@@ -530,9 +534,13 @@
 <!-- ===== INTERVENANT · BIO (ajout seul) ===== -->
 <section id="intervenant">
   <div class="wrap narrow">
-    <img class="introphoto" src="https://s1dupuis-spec.github.io/switch-landing/assets/sebastien-bureau.jpg" alt="Sébastien Dupuis, fondateur de SWITCH" width="1254" height="1254">
-    <div class="eyebrow">L'intervenant</div>
-    <h2 class="sechead">Moi, c'est <span class="blue">Sébastien.</span></h2>
+    <div class="introhead">
+      <div>
+        <div class="eyebrow">L'intervenant</div>
+        <h2 class="sechead">Moi, c'est<br><span class="blue">Sébastien.</span></h2>
+      </div>
+      <img class="introphoto" src="https://s1dupuis-spec.github.io/switch-landing/assets/sebastien-sourire.jpg" alt="Sébastien Dupuis, fondateur de SWITCH" width="1254" height="1254">
+    </div>
     <p style="margin-top:22px;">Si t'es ici, c'est que quelque chose revient. Le même plafond, malgré tes efforts. Tu avances, tu fais les choses comme il faut, et ça bloque au même endroit.</p>
     <p style="margin-top:16px;"><b>J'ai été là.</b></p>
     <p style="margin-top:16px;">15 ans à la tête de mes centres sportifs. Puis une carrière en vente, jusqu'à diriger une boutique haut de gamme. Sur papier, tout roulait.</p>
